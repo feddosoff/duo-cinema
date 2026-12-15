@@ -325,12 +325,17 @@
     /* Funding / Support */
     .wallet-list {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
       margin-top: 16px;
     }
-    @media (max-width: 860px) {
-      .wallet-list { grid-template-columns: 1fr; }
+    .donate-qr {
+      width: 112px;
+      height: 112px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 6px;
+      flex-shrink: 0;
     }
     .wallet-card {
       background: var(--surface-alt);
@@ -548,15 +553,18 @@
     <section id="support">
       <div class="section-head">
         <h2 data-i18n="supTitle">Support Independent Development</h2>
-        <p data-i18n="supSub">DuoCinema has no ads, no paywalls, and no VC tracking. If it upgraded your movie nights, you can buy the developer a coffee via card/PayPal (Boosty) or direct crypto.</p>
+        <p data-i18n="supSub">DuoCinema has no ads, no paywalls, and no VC tracking. If it upgraded your movie nights, you can buy the developer a coffee by card (no signup) or direct USDT.</p>
       </div>
       <div class="card">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
-          <div>
-            <h3 data-i18n="boostyTitle">Card / PayPal Support (Boosty)</h3>
-            <p data-i18n="boostyDesc">One-time tips or monthly community membership — works internationally with bank cards and PayPal.</p>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;">
+          <div style="display:flex;align-items:center;gap:16px;flex:1;min-width:260px;">
+            <img id="donateQrImg" src="./donatepay-qr.png" alt="DonatePay QR" class="donate-qr" />
+            <div>
+              <h3 data-i18n="boostyTitle">Card Support — No Signup (DonatePay)</h3>
+              <p data-i18n="boostyDesc">2-click one-time tip with Visa/Mastercard (international cards supported) — scan the QR or tap the button.</p>
+            </div>
           </div>
-          <a id="boostyBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="boostyBtn">Support on Boosty</a>
+          <a id="donatePayBtn" href="https://donatepay.eu/don/53000" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="boostyBtn">Donate by Card</a>
         </div>
         <div class="wallet-list" id="walletList"></div>
       </div>
@@ -613,10 +621,10 @@
         licBizDesc: "Need the Dual-Subtitle Hybrid Sync Engine or Hardware GPU DLNA Burn-In pipeline inside a proprietary product without GPL obligations? Reach out for a commercial license.",
         licContactBtn: "Contact for Commercial License",
         supTitle: "Support Independent Development",
-        supSub: "DuoCinema has no ads, no paywalls, and no VC tracking. If it upgraded your movie nights, you can buy the developer a coffee via card/PayPal (Boosty) or direct crypto.",
-        boostyTitle: "Card / PayPal Support (Boosty)",
-        boostyDesc: "One-time tips or monthly community membership — works internationally with bank cards and PayPal.",
-        boostyBtn: "Support on Boosty",
+        supSub: "DuoCinema has no ads, no paywalls, and no VC tracking. If it upgraded your movie nights, you can buy the developer a coffee by card (no signup) or direct USDT.",
+        boostyTitle: "Card Support — No Signup (DonatePay)",
+        boostyDesc: "2-click tip with Visa/Mastercard (international cards supported) — scan the QR or tap the button.",
+        boostyBtn: "Donate by Card",
         copy: "Copy address",
         copied: "Copied to clipboard"
       },
@@ -661,10 +669,10 @@
         licBizDesc: "Нужен наш алгоритм гибридной синхронизации двойных сабов или GPU DLNA burn-in без обязательств GPL? Напишите нам для оформления коммерческой лицензии.",
         licContactBtn: "Запросить коммерческую лицензию",
         supTitle: "Поддержать независимую разработку",
-        supSub: "В DuoCinema нет рекламы, пейволлов и трекинга. Если приложение спасло ваши киновечера, поддержать автора можно картой/PayPal через Boosty или напрямую криптой.",
-        boostyTitle: "Поддержка картой / PayPal (Boosty)",
-        boostyDesc: "Разовый донат или подписка — принимает международные карты и PayPal.",
-        boostyBtn: "Поддержать на Boosty",
+        supSub: "В DuoCinema нет рекламы, пейволлов и трекинга. Если приложение спасло ваши киновечера, поддержать автора можно картой без регистрации или напрямую в USDT.",
+        boostyTitle: "Поддержка картой без регистрации (DonatePay)",
+        boostyDesc: "Разовый донат в 2 клика с международных Visa/Mastercard — отсканируйте QR или нажмите кнопку.",
+        boostyBtn: "Поддержать картой",
         copy: "Скопировать",
         copied: "Скопировано в буфер"
       },
@@ -709,10 +717,10 @@
         licBizDesc: "如需在商业产品中无 GPL 限制地使用双语字幕混合对齐引擎或 GPU DLNA 烧录方案，欢迎联系获取商业授权。",
         licContactBtn: "联系获取商业授权",
         supTitle: "支持独立开发者",
-        supSub: "DuoCinema 没有广告、没有付费墙、也没有商业追踪。如果它让你们的电影之夜更愉快，欢迎通过 Boosty（银行卡/PayPal）或加密货币支持项目。",
-        boostyTitle: "银行卡 / PayPal 支持 (Boosty)",
-        boostyDesc: "支持单次打赏或月度支持，兼容国际银行卡与 PayPal。",
-        boostyBtn: "前往 Boosty 支持",
+        supSub: "DuoCinema 没有广告、没有付费墙、也没有商业追踪。如果它让你们的电影之夜更愉快，欢迎免注册银行卡打赏或直接转账 USDT 支持项目。",
+        boostyTitle: "银行卡打赏 — 无需注册 (DonatePay)",
+        boostyDesc: "支持国际 Visa/Mastercard，扫描二维码或点击按钮即可两步打赏。",
+        boostyBtn: "银行卡打赏",
         copy: "复制地址",
         copied: "已复制到剪贴板"
       }
@@ -818,7 +826,8 @@
         fundingData = data;
         if (data.githubReleases) document.getElementById("downloadApkBtn").href = data.githubReleases;
         if (data.githubRepo) document.getElementById("githubRepoBtn").href = data.githubRepo;
-        if (data.boostyUrl) document.getElementById("boostyBtn").href = data.boostyUrl;
+        if (data.donatePayUrl) document.getElementById("donatePayBtn").href = data.donatePayUrl;
+        if (data.donatePayQr) document.getElementById("donateQrImg").src = data.donatePayQr;
         if (data.commercialContactEmail) {
           document.getElementById("commercialMailLink").href = `mailto:${data.commercialContactEmail}`;
         }

@@ -7,6 +7,8 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -38,12 +40,16 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.duocinema.R
 import com.duocinema.data.FundingConfig
 import com.duocinema.ui.theme.BorderSubtle
 import com.duocinema.ui.theme.ControlSurfaceAlt
@@ -98,7 +104,7 @@ fun SupportSheet(
                 }
             }
 
-            // 1. Boosty (Card / PayPal worldwide with deferred withdrawal)
+            // 1. DonatePay (Card worldwide — zero donor registration + scannable QR)
             Surface(
                 color = ControlSurfaceAlt,
                 shape = RoundedCornerShape(14.dp),
@@ -109,23 +115,43 @@ fun SupportSheet(
                     modifier = Modifier.padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    Text(
-                        text = "Boosty (Visa / Mastercard / PayPal)",
-                        fontWeight = FontWeight.SemiBold,
-                        fontSize = 15.sp
-                    )
-                    Text(
-                        text = FundingConfig.BOOSTY_URL,
-                        color = MutedSlateText,
-                        fontSize = 12.sp,
-                        fontFamily = FontFamily.Monospace,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Image(
+                            painter = painterResource(id = R.drawable.qr_donatepay),
+                            contentDescription = "DonatePay QR",
+                            modifier = Modifier
+                                .size(82.dp)
+                                .clip(RoundedCornerShape(10.dp))
+                                .background(Color.White)
+                                .padding(4.dp)
+                        )
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            Text(
+                                text = "DonatePay (Visa / Mastercard)",
+                                fontWeight = FontWeight.SemiBold,
+                                fontSize = 15.sp
+                            )
+                            Text(
+                                text = FundingConfig.DONATEPAY_URL,
+                                color = MutedSlateText,
+                                fontSize = 12.sp,
+                                fontFamily = FontFamily.Monospace,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
                     Button(
                         onClick = {
                             runCatching {
-                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(FundingConfig.BOOSTY_URL)))
+                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(FundingConfig.DONATEPAY_URL)))
                             }
                         },
                         colors = ButtonDefaults.buttonColors(
@@ -142,7 +168,7 @@ fun SupportSheet(
                 }
             }
 
-            // 2. Direct Crypto Wallets (USDT TRC-20, TON, BTC)
+            // 2. Direct Crypto Wallets (0% platform fees)
             Surface(
                 color = ControlSurfaceAlt,
                 shape = RoundedCornerShape(14.dp),

@@ -93,8 +93,8 @@ DuoCinema is dual-licensed:
 ## Support Development
 
 DuoCinema is free and open-source with zero ads. If it made movie nights easier for you and your partner:
-- **Card / PayPal:** Boosty (configure your link in `docs/funding.json` & `FundingConfig.kt`)
-- **Crypto:** USDT (TRC-20), TON, BTC (see the in-app **Support** sheet or project landing page in `docs/`)
+- **Card (no signup — Visa / Mastercard):** [DonatePay](https://donatepay.eu/don/53000)
+- **USDT (TRON TRC-20):** `TFFZWzgEEvieNNJV8SuBws36Ec4qchgs99`
 
 ---
 

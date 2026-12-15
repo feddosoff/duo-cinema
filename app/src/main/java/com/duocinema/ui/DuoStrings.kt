@@ -117,8 +117,8 @@ data class DuoStrings(
             preferredAudioLabel = "Preferred Audio / Voiceover",
             uiLanguageLabel = "App Interface Language",
             supportTitle = "Support DuoCinema",
-            supportSubtitle = "Free & open-source (GPL-3.0). Support development via card (Boosty) or direct crypto.",
-            supportOpenBoosty = "Support with Card / PayPal (Boosty)",
+            supportSubtitle = "Free & open-source (GPL-3.0). Support development by card (no signup) or direct USDT.",
+            supportOpenBoosty = "Donate by Card (No Signup)",
             supportCopyAddress = "Copy",
             copiedToast = "Copied to clipboard",
             licenseNote = "Open-source GPL-3.0 • Commercial SDK licensing available"
@@ -168,8 +168,8 @@ data class DuoStrings(
             preferredAudioLabel = "Предпочитаемая озвучка",
             uiLanguageLabel = "Язык интерфейса",
             supportTitle = "Поддержать DuoCinema",
-            supportSubtitle = "Бесплатный open-source (GPL-3.0). Поддержите разработку картой (Boosty) или криптой.",
-            supportOpenBoosty = "Поддержать картой / PayPal (Boosty)",
+            supportSubtitle = "Бесплатный open-source (GPL-3.0). Поддержите разработку картой (без регистрации) или в USDT.",
+            supportOpenBoosty = "Поддержать картой (без регистрации)",
             supportCopyAddress = "Скопировать",
             copiedToast = "Скопировано в буфер",
             licenseNote = "Открытый код GPL-3.0 • Доступна коммерческая лицензия"
@@ -219,8 +219,8 @@ data class DuoStrings(
             preferredAudioLabel = "默认配音 / 音轨语言",
             uiLanguageLabel = "界面语言",
             supportTitle = "支持 DuoCinema 开发",
-            supportSubtitle = "开源免费 (GPL-3.0)。欢迎通过银行卡 (Boosty) 或加密货币支持项目持续维护。",
-            supportOpenBoosty = "银行卡 / PayPal 支持 (Boosty)",
+            supportSubtitle = "开源免费 (GPL-3.0)。无需注册即可银行卡打赏，或直接转账 USDT 支持项目。",
+            supportOpenBoosty = "银行卡打赏（免注册 • DonatePay）",
             supportCopyAddress = "复制地址",
             copiedToast = "已复制到剪贴板",
             licenseNote = "开源协议 GPL-3.0 • 提供商业授权"

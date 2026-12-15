@@ -8,8 +8,7 @@ data class CryptoDonationOption(
 )
 
 /**
- * Single source of truth for DuoCinema community support links (Boosty + direct crypto wallets).
- * Replace placeholder values below (and in `docs/funding.json`) before publishing your GitHub release!
+ * Single source of truth for DuoCinema community support links (DonatePay + direct crypto).
  */
 object FundingConfig {
 
@@ -18,28 +17,16 @@ object FundingConfig {
     const val COMMERCIAL_CONTACT_EMAIL = "licensing@example.com"
 
     /**
-     * Accepts international Visa / Mastercard / PayPal cards and accumulates balance for later withdrawal.
+     * One-tap card donations without donor registration (Visa / Mastercard / international cards).
      */
-    const val BOOSTY_URL = "https://boosty.to/YOUR_BOOSTY_PAGE"
+    const val DONATEPAY_URL = "https://donatepay.eu/don/53000"
 
     val CRYPTO_WALLETS: List<CryptoDonationOption> = listOf(
         CryptoDonationOption(
             id = "usdt_trc20",
             label = "USDT (TRC-20)",
             network = "TRON • Low Fee",
-            address = "T_REPLACE_WITH_YOUR_USDT_TRC20_ADDRESS"
-        ),
-        CryptoDonationOption(
-            id = "ton",
-            label = "TON / USDT (TON)",
-            network = "TON Network",
-            address = "UQ_REPLACE_WITH_YOUR_TON_ADDRESS"
-        ),
-        CryptoDonationOption(
-            id = "btc",
-            label = "Bitcoin (BTC)",
-            network = "Native SegWit",
-            address = "bc1q_replace_with_your_btc_address"
+            address = "TFFZWzgEEvieNNJV8SuBws36Ec4qchgs99"
         )
     )
 
