@@ -553,18 +553,15 @@
     <section id="support">
       <div class="section-head">
         <h2 data-i18n="supTitle">Support Independent Development</h2>
-        <p data-i18n="supSub">DuoCinema has no ads, no paywalls, and no VC tracking. If it upgraded your movie nights, you can buy the developer a coffee by card (no signup) or direct USDT.</p>
+        <p data-i18n="supSub">DuoCinema has no ads, no paywalls, and no VC tracking. If it upgraded your movie nights, you can buy the developer a coffee via Card / Apple Pay / PayPal (no signup) or direct USDT.</p>
       </div>
       <div class="card">
         <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;">
-          <div style="display:flex;align-items:center;gap:16px;flex:1;min-width:260px;">
-            <img id="donateQrImg" src="./donatepay-qr.png" alt="DonatePay QR" class="donate-qr" />
-            <div>
-              <h3 data-i18n="boostyTitle">Card Support — No Signup (DonatePay)</h3>
-              <p data-i18n="boostyDesc">2-click one-time tip with Visa/Mastercard (international cards supported) — scan the QR or tap the button.</p>
-            </div>
+          <div style="flex:1;min-width:260px;">
+            <h3 data-i18n="boostyTitle">Card / Apple Pay / PayPal — No Signup (Lava.top)</h3>
+            <p data-i18n="boostyDesc">1-tap guest tip with international Visa, Mastercard, Apple Pay, or PayPal — no account needed.</p>
           </div>
-          <a id="donatePayBtn" href="https://donatepay.eu/don/53000" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="boostyBtn">Donate by Card</a>
+          <a id="donateCardBtn" href="https://app.lava.top/feddosoff_dev" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="boostyBtn">Support on Lava.top</a>
         </div>
         <div class="wallet-list" id="walletList"></div>
       </div>
@@ -621,10 +618,10 @@
         licBizDesc: "Need the Dual-Subtitle Hybrid Sync Engine or Hardware GPU DLNA Burn-In pipeline inside a proprietary product without GPL obligations? Reach out for a commercial license.",
         licContactBtn: "Contact for Commercial License",
         supTitle: "Support Independent Development",
-        supSub: "DuoCinema has no ads, no paywalls, and no VC tracking. If it upgraded your movie nights, you can buy the developer a coffee by card (no signup) or direct USDT.",
-        boostyTitle: "Card Support — No Signup (DonatePay)",
-        boostyDesc: "2-click tip with Visa/Mastercard (international cards supported) — scan the QR or tap the button.",
-        boostyBtn: "Donate by Card",
+        supSub: "DuoCinema has no ads, no paywalls, and no VC tracking. If it upgraded your movie nights, you can buy the developer a coffee via Card / Apple Pay / PayPal (no signup) or direct USDT.",
+        boostyTitle: "Card / Apple Pay / PayPal — No Signup (Lava.top)",
+        boostyDesc: "1-tap guest tip with international Visa, Mastercard, Apple Pay, or PayPal — no account needed.",
+        boostyBtn: "Support on Lava.top",
         copy: "Copy address",
         copied: "Copied to clipboard"
       },
@@ -669,10 +666,10 @@
         licBizDesc: "Нужен наш алгоритм гибридной синхронизации двойных сабов или GPU DLNA burn-in без обязательств GPL? Напишите нам для оформления коммерческой лицензии.",
         licContactBtn: "Запросить коммерческую лицензию",
         supTitle: "Поддержать независимую разработку",
-        supSub: "В DuoCinema нет рекламы, пейволлов и трекинга. Если приложение спасло ваши киновечера, поддержать автора можно картой без регистрации или напрямую в USDT.",
-        boostyTitle: "Поддержка картой без регистрации (DonatePay)",
-        boostyDesc: "Разовый донат в 2 клика с международных Visa/Mastercard — отсканируйте QR или нажмите кнопку.",
-        boostyBtn: "Поддержать картой",
+        supSub: "В DuoCinema нет рекламы, пейволлов и трекинга. Если приложение спасло ваши киновечера, поддержать автора можно картой / Apple Pay / PayPal без регистрации или в USDT.",
+        boostyTitle: "Карта / Apple Pay / PayPal — без регистрации (Lava.top)",
+        boostyDesc: "Быстрый донат в 1 касание с международных Visa, Mastercard, Apple Pay или PayPal.",
+        boostyBtn: "Поддержать на Lava.top",
         copy: "Скопировать",
         copied: "Скопировано в буфер"
       },
@@ -717,10 +714,10 @@
         licBizDesc: "如需在商业产品中无 GPL 限制地使用双语字幕混合对齐引擎或 GPU DLNA 烧录方案，欢迎联系获取商业授权。",
         licContactBtn: "联系获取商业授权",
         supTitle: "支持独立开发者",
-        supSub: "DuoCinema 没有广告、没有付费墙、也没有商业追踪。如果它让你们的电影之夜更愉快，欢迎免注册银行卡打赏或直接转账 USDT 支持项目。",
-        boostyTitle: "银行卡打赏 — 无需注册 (DonatePay)",
-        boostyDesc: "支持国际 Visa/Mastercard，扫描二维码或点击按钮即可两步打赏。",
-        boostyBtn: "银行卡打赏",
+        supSub: "DuoCinema 没有广告、没有付费墙、也没有商业追踪。如果它让你们的电影之夜更愉快，欢迎通过银行卡 / Apple Pay / PayPal 免注册打赏，或直接转账 USDT。",
+        boostyTitle: "银行卡 / Apple Pay / PayPal — 免注册 (Lava.top)",
+        boostyDesc: "支持国际 Visa / Mastercard / Apple Pay / PayPal，无需注册一键支持。",
+        boostyBtn: "前往 Lava.top 支持",
         copy: "复制地址",
         copied: "已复制到剪贴板"
       }
@@ -826,8 +823,7 @@
         fundingData = data;
         if (data.githubReleases) document.getElementById("downloadApkBtn").href = data.githubReleases;
         if (data.githubRepo) document.getElementById("githubRepoBtn").href = data.githubRepo;
-        if (data.donatePayUrl) document.getElementById("donatePayBtn").href = data.donatePayUrl;
-        if (data.donatePayQr) document.getElementById("donateQrImg").src = data.donatePayQr;
+        if (data.donateCardUrl) document.getElementById("donateCardBtn").href = data.donateCardUrl;
         if (data.commercialContactUrl) {
           document.getElementById("commercialMailLink").href = data.commercialContactUrl;
         } else if (data.commercialContactEmail) {

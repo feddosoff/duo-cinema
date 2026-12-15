@@ -117,8 +117,8 @@ data class DuoStrings(
             preferredAudioLabel = "Preferred Audio / Voiceover",
             uiLanguageLabel = "App Interface Language",
             supportTitle = "Support DuoCinema",
-            supportSubtitle = "Free & open-source (GPL-3.0). Support development by card (no signup) or direct USDT.",
-            supportOpenBoosty = "Donate by Card (No Signup)",
+            supportSubtitle = "Free & open-source (GPL-3.0). Support development via Card / Apple Pay / PayPal (no signup) or direct USDT.",
+            supportOpenBoosty = "Donate by Card / Apple Pay (Lava.top)",
             supportCopyAddress = "Copy",
             copiedToast = "Copied to clipboard",
             licenseNote = "Open-source GPL-3.0 • Commercial SDK licensing available"
@@ -168,8 +168,8 @@ data class DuoStrings(
             preferredAudioLabel = "Предпочитаемая озвучка",
             uiLanguageLabel = "Язык интерфейса",
             supportTitle = "Поддержать DuoCinema",
-            supportSubtitle = "Бесплатный open-source (GPL-3.0). Поддержите разработку картой (без регистрации) или в USDT.",
-            supportOpenBoosty = "Поддержать картой (без регистрации)",
+            supportSubtitle = "Бесплатный open-source (GPL-3.0). Поддержите разработку картой / Apple Pay / PayPal (без регистрации) или в USDT.",
+            supportOpenBoosty = "Поддержать картой / Apple Pay (Lava.top)",
             supportCopyAddress = "Скопировать",
             copiedToast = "Скопировано в буфер",
             licenseNote = "Открытый код GPL-3.0 • Доступна коммерческая лицензия"
@@ -219,8 +219,8 @@ data class DuoStrings(
             preferredAudioLabel = "默认配音 / 音轨语言",
             uiLanguageLabel = "界面语言",
             supportTitle = "支持 DuoCinema 开发",
-            supportSubtitle = "开源免费 (GPL-3.0)。无需注册即可银行卡打赏，或直接转账 USDT 支持项目。",
-            supportOpenBoosty = "银行卡打赏（免注册 • DonatePay）",
+            supportSubtitle = "开源免费 (GPL-3.0)。支持国际银行卡 / Apple Pay / PayPal 免注册打赏，或直接转账 USDT。",
+            supportOpenBoosty = "银行卡 / Apple Pay 打赏 (Lava.top)",
             supportCopyAddress = "复制地址",
             copiedToast = "已复制到剪贴板",
             licenseNote = "开源协议 GPL-3.0 • 提供商业授权"

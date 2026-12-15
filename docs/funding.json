@@ -3,8 +3,7 @@
   "githubRepo": "https://github.com/feddosoff/duo-cinema",
   "githubReleases": "https://github.com/feddosoff/duo-cinema/releases/latest",
   "commercialContactUrl": "https://github.com/feddosoff/duo-cinema/issues",
-  "donatePayUrl": "https://donatepay.eu/don/53000",
-  "donatePayQr": "./donatepay-qr.png",
+  "donateCardUrl": "https://app.lava.top/feddosoff_dev",
   "wallets": [
     {
       "id": "usdt_trc20",

@@ -8,7 +8,7 @@ data class CryptoDonationOption(
 )
 
 /**
- * Single source of truth for DuoCinema community support links (DonatePay + direct crypto).
+ * Single source of truth for DuoCinema community support links (Lava.top + direct crypto).
  */
 object FundingConfig {
 
@@ -17,9 +17,9 @@ object FundingConfig {
     const val COMMERCIAL_CONTACT_URL = "https://github.com/feddosoff/duo-cinema/issues"
 
     /**
-     * One-tap card donations without donor registration (Visa / Mastercard / international cards).
+     * One-tap card / Apple Pay / PayPal donations without donor registration (Lava.top).
      */
-    const val DONATEPAY_URL = "https://donatepay.eu/don/53000"
+    const val DONATE_CARD_URL = "https://app.lava.top/feddosoff_dev"
 
     val CRYPTO_WALLETS: List<CryptoDonationOption> = listOf(
         CryptoDonationOption(

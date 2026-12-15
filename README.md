@@ -93,7 +93,7 @@ DuoCinema is dual-licensed:
 ## Support Development
 
 DuoCinema is free and open-source with zero ads. If it made movie nights easier for you and your partner:
-- **Card (no signup — Visa / Mastercard):** [DonatePay](https://donatepay.eu/don/53000)
+- **Card / Apple Pay / PayPal (no signup):** [Lava.top](https://app.lava.top/feddosoff_dev)
 - **USDT (TRON TRC-20):** `TFFZWzgEEvieNNJV8SuBws36Ec4qchgs99`
 
 ---
