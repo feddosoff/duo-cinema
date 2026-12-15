@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DuoCinema — Dual-Subtitle Cinema Player &amp; GPU Projector Caster</title>
+  <meta name="description" content="Open-source Android dual-subtitle movie player for international couples and language learners. Any 2 of 20 languages, human fansub grafting, and real-time GPU subtitle burn-in for any DLNA projector or Smart TV." />
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #131722;
+      --surface-alt: #1c2232;
+      --border: #283044;
+      --amber: #f5b942;
+      --amber-soft: rgba(245, 185, 66, 0.14);
+      --teal: #56c2c9;
+      --teal-soft: rgba(86, 194, 201, 0.14);
+      --coral: #e96a64;
+      --text: #f6f7fa;
+      --muted: #9aa3b8;
+      --sub-amber: #ffe082;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(circle at 20% 0%, rgba(245, 185, 66, 0.08), transparent 40%),
+                  radial-gradient(circle at 85% 10%, rgba(86, 194, 201, 0.09), transparent 36%),
+                  var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 11, 16, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(40, 48, 68, 0.7);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+      flex-wrap: wrap;
+      padding: 8px 0;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--amber), #d9822b);
+      color: #161103;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .lang-switcher {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.8rem;
+      transition: 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--amber);
+      color: #161103;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 48px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 36px;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding-top: 40px; }
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(86, 194, 201, 0.35);
+      color: var(--teal);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.2vw, 3.35rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    h1 span { color: var(--amber); }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--amber);
+      color: #161103;
+    }
+    .btn-primary:hover { background: #ffc859; }
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { border-color: var(--teal); color: var(--teal); }
+    .hero-meta {
+      color: var(--muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    /* Interactive Dual-Subtitle Screen Preview */
+    .cinema-stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .cinema-frame {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 14px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(86, 194, 201, 0.18), transparent 60%),
+        radial-gradient(ellipse at 70% 80%, rgba(245, 185, 66, 0.18), transparent 55%),
+        linear-gradient(160deg, #161d2e 0%, #0b0e16 65%, #12101a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+    }
+    .frame-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: rgba(246, 247, 250, 0.85);
+      gap: 8px;
+    }
+    .hud-chip {
+      background: rgba(9, 11, 16, 0.72);
+      border: 1px solid rgba(86, 194, 201, 0.45);
+      color: var(--teal);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .sub-box {
+      align-self: center;
+      width: min(94%, 470px);
+      background: rgba(7, 9, 14, 0.78);
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+    .sub-line-1 {
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 1.02rem;
+      line-height: 1.35;
+      margin-bottom: 5px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+    .sub-line-2 {
+      color: var(--sub-amber);
+      font-weight: 700;
+      font-size: 1.1rem;
+      line-height: 1.38;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+    .pair-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      justify-content: center;
+    }
+    .pair-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .pair-chip.active {
+      border-color: var(--amber);
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    /* Sections */
+    section { padding: 52px 0; }
+    .section-head {
+      margin-bottom: 28px;
+      max-width: 720px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    .section-head p { color: var(--muted); }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 860px) {
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+    .card-badge.teal {
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+    .card h3 { font-size: 1.1rem; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+
+    /* Funding / Support */
+    .wallet-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    @media (max-width: 860px) {
+      .wallet-list { grid-template-columns: 1fr; }
+    }
+    .wallet-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wallet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+    .wallet-net {
+      color: var(--teal);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .wallet-addr {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-all;
+      background: rgba(9, 11, 16, 0.55);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid rgba(40, 48, 68, 0.8);
+    }
+    .copy-btn {
+      align-self: flex-start;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--amber); color: var(--amber); }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface-alt);
+      border: 1px solid var(--teal);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-mark">DC</span>
+        <span>DuoCinema</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features" data-i18n="navFeatures">Features</a>
+        <a href="#architecture" data-i18n="navTech">How It Works</a>
+        <a href="#licensing" data-i18n="navLicense">License</a>
+        <a href="#support" data-i18n="navSupport">Support</a>
+      </nav>
+      <div class="lang-switcher" role="group" aria-label="Language switcher">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="zh">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="pill" data-i18n="heroPill">Open-Source Android • GPL-3.0 • 20 Languages</div>
+        <h1 data-i18n="heroTitle">Watch movies together in <span>two languages</span> on any TV or projector.</h1>
+        <p class="hero-sub" data-i18n="heroSub">
+          DuoCinema pairs any 2 of 20 world languages with frame-accurate human fansub alignment, flexible audio/dubbing selection, and real-time GPU subtitle burn-in over DLNA — even on budget projectors that refuse external subtitles.
+        </p>
+        <div class="cta-row">
+          <a id="downloadApkBtn" href="#support" class="btn btn-primary" data-i18n="ctaDownload">Download APK (GitHub Releases)</a>
+          <a id="githubRepoBtn" href="#licensing" class="btn btn-secondary" data-i18n="ctaGithub">View Source on GitHub</a>
+        </div>
+        <div class="hero-meta">
+          <span data-i18n="metaZero">Zero telemetry &amp; zero ads</span>
+          <span data-i18n="metaLocal">Local files + Open-License demo + Stremio Add-ons</span>
+          <span data-i18n="metaAndroid">Android 8.0+ (arm64 / armv7)</span>
+        </div>
+      </div>
+
+      <div class="cinema-stage">
+        <div class="cinema-frame">
+          <div class="frame-hud">
+            <span>00:24:18 / 01:38:40</span>
+            <span class="hud-chip" id="hudModeChip">GPU Burn-in 1080p • Hybrid Fansub Lock</span>
+          </div>
+          <div class="sub-box">
+            <div class="sub-line-1" id="previewLine1">Some stories are only understood when you share the screen.</div>
+            <div class="sub-line-2" id="previewLine2">有些故事，只有两个人一起看同一块银幕才懂。</div>
+          </div>
+        </div>
+        <div class="pair-chips" id="pairChips">
+          <button class="pair-chip active" data-pair="en-zh">EN + 中文</button>
+          <button class="pair-chip" data-pair="en-es">EN + Español</button>
+          <button class="pair-chip" data-pair="ru-zh">RU + 中文</button>
+          <button class="pair-chip" data-pair="ja-en">日本語 + EN</button>
+          <button class="pair-chip" data-pair="en-ar">EN + العربية (RTL)</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <h2 data-i18n="featTitle">Built for real living rooms, not lab demos</h2>
+        <p data-i18n="featSub">Every piece solves a real pain point when two people with different native languages sit down for movie night.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="card-badge">Sync Engine</span>
+          <h3 data-i18n="f1Title">Hybrid Human-Fansub Grafting</h3>
+          <p data-i18n="f1Desc">Instead of settling for robotic machine translations or drifting fan uploads, DuoCinema aligns real human fansubs onto your exact video timeline (including 23.976 ↔ 24 ↔ 25 FPS drift and dense-dialogue stabilization).</p>
+        </article>
+        <article class="card">
+          <span class="card-badge teal">Hardware GPU</span>
+          <h3 data-i18n="f2Title">Real-Time GPU DLNA Burn-In</h3>
+          <p data-i18n="f2Desc">Most budget LCD projectors and Smart TVs ignore external .srt files or drop CJK/Arabic fonts. DuoCinema composites both subtitle tracks into a clean 1080p/720p H.264/AAC stream using Android's hardware EGL/MediaCodec.</p>
+        </article>
+        <article class="card">
+          <span class="card-badge">20 Languages</span>
+          <h3 data-i18n="f3Title">Any 2 Subtitles + Flexible Audio</h3>
+          <p data-i18n="f3Desc">Mix any pair of 20 languages (including CJK and Arabic/Hebrew RTL) and pick either the original audio track or your preferred dubbed voiceover — switchable live even during projector casting.</p>
+        </article>
+        <article class="card">
+          <span class="card-badge teal">Clean Media</span>
+          <h3 data-i18n="f4Title">Local Videos, Open Demos &amp; Stremio Add-ons</h3>
+          <p data-i18n="f4Desc">Open local MKV/MP4 files with local .srt/.ass tracks, test instantly with built-in Open-License Blender films, or plug in any Stremio-compatible manifest.json catalog you choose.</p>
+        </article>
+        <article class="card">
+          <span class="card-badge">Security</span>
+          <h3 data-i18n="f5Title">Private by Design</h3>
+          <p data-i18n="f5Desc">HTTPS-only external networking (LAN-only cleartext policy), per-session 128-bit LAN media tokens, and hardware-backed AndroidKeyStore AES-256-GCM encryption for optional subtitle API keys.</p>
+        </article>
+        <article class="card">
+          <span class="card-badge teal">Zero Bloat</span>
+          <h3 data-i18n="f6Title">Background Casting &amp; 1-Tap Cleanup</h3>
+          <p data-i18n="f6Desc">Minimize or swipe away the app while your projector keeps playing smoothly via a foreground media service. Lightweight resume history (<10 KB) plus a 1-tap End Cast &amp; Clear Cache button.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="section-head">
+        <h2 data-i18n="techTitle">Why dual subtitles usually drift — and how DuoCinema fixes it</h2>
+        <p data-i18n="techSub">A 5-stage pipeline running natively on your phone.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="card-badge">Step 1 → 3</span>
+          <h3 data-i18n="t1Title">Anchor → Hybrid Graft → Stabilize</h3>
+          <p data-i18n="t1Desc">Container-embedded subtitles or exact OpenSubtitles moviehash provide the millisecond reference timeline. Secondary human fansubs are piecewise-aligned (compensating for studio logos, PAL/Cinema FPS drift, and fast banter) so cues never flash unreadably fast.</p>
+        </div>
+        <div class="card">
+          <span class="card-badge teal">Step 4 → 5</span>
+          <h3 data-i18n="t2Title">Frame-Exact GPU Render → Any Screen</h3>
+          <p data-i18n="t2Desc">Cast via hardware burn-in DLNA (with VPN-proof LAN discovery), Companion Android TV Receiver APK, USB-C → HDMI Presentation, or a built-in /tv web receiver protected by a per-session token.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="licensing">
+      <div class="section-head">
+        <h2 data-i18n="licTitle">Open Source (GPL-3.0) + Commercial Licensing</h2>
+        <p data-i18n="licSub">Free forever for individuals and open-source contributors. Commercial dual-licensing is available for proprietary TV/projector OEMs and streaming apps.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <span class="card-badge teal">GNU GPL-3.0-or-later</span>
+          <h3 data-i18n="licOpenTitle">Free for Personal &amp; Open-Source Use</h3>
+          <p data-i18n="licOpenDesc">Inspect the code, build from source, fork, and contribute. Any distributed derivative under GPL-3.0 must also remain open-source under GPL-3.0.</p>
+        </div>
+        <div class="card">
+          <span class="card-badge">Commercial OEM / SDK License</span>
+          <h3 data-i18n="licBizTitle">Integrating into Closed-Source Apps or Projectors?</h3>
+          <p data-i18n="licBizDesc">Need the Dual-Subtitle Hybrid Sync Engine or Hardware GPU DLNA Burn-In pipeline inside a proprietary product without GPL obligations? Reach out for a commercial license.</p>
+          <a id="commercialMailLink" href="mailto:REPLACE_WITH_YOUR_CONTACT_EMAIL" class="btn btn-secondary" style="width:fit-content;margin-top:6px;" data-i18n="licContactBtn">Contact for Commercial License</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="support">
+      <div class="section-head">
+        <h2 data-i18n="supTitle">Support Independent Development</h2>
+        <p data-i18n="supSub">DuoCinema has no ads, no paywalls, and no VC tracking. If it upgraded your movie nights, you can buy the developer a coffee via card/PayPal (Boosty) or direct crypto.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;">
+          <div>
+            <h3 data-i18n="boostyTitle">Card / PayPal Support (Boosty)</h3>
+            <p data-i18n="boostyDesc">One-time tips or monthly community membership — works internationally with bank cards and PayPal.</p>
+          </div>
+          <a id="boostyBtn" href="#" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="boostyBtn">Support on Boosty</a>
+        </div>
+        <div class="wallet-list" id="walletList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>© DuoCinema Contributors • GPL-3.0-or-later</span>
+    <span>No media hosted • No built-in piracy trackers • Pure open player</span>
+  </footer>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    const I18N = {
+      en: {
+        navFeatures: "Features",
+        navTech: "How It Works",
+        navLicense: "License",
+        navSupport: "Support",
+        heroPill: "Open-Source Android • GPL-3.0 • 20 Languages",
+        heroTitle: "Watch movies together in <span>two languages</span> on any TV or projector.",
+        heroSub: "DuoCinema pairs any 2 of 20 world languages with frame-accurate human fansub alignment, flexible audio/dubbing selection, and real-time GPU subtitle burn-in over DLNA — even on budget projectors that refuse external subtitles.",
+        ctaDownload: "Download APK (GitHub Releases)",
+        ctaGithub: "View Source on GitHub",
+        metaZero: "Zero telemetry & zero ads",
+        metaLocal: "Local files + Open-License demo + Stremio Add-ons",
+        metaAndroid: "Android 8.0+ (arm64 / armv7)",
+        featTitle: "Built for real living rooms, not lab demos",
+        featSub: "Every piece solves a real pain point when two people with different native languages sit down for movie night.",
+        f1Title: "Hybrid Human-Fansub Grafting",
+        f1Desc: "Instead of settling for robotic machine translations or drifting fan uploads, DuoCinema aligns real human fansubs onto your exact video timeline (including 23.976 ↔ 24 ↔ 25 FPS drift and dense-dialogue stabilization).",
+        f2Title: "Real-Time GPU DLNA Burn-In",
+        f2Desc: "Most budget LCD projectors and Smart TVs ignore external .srt files or drop CJK/Arabic fonts. DuoCinema composites both subtitle tracks into a clean 1080p/720p H.264/AAC stream using Android's hardware EGL/MediaCodec.",
+        f3Title: "Any 2 Subtitles + Flexible Audio",
+        f3Desc: "Mix any pair of 20 languages (including CJK and Arabic/Hebrew RTL) and pick either the original audio track or your preferred dubbed voiceover — switchable live even during projector casting.",
+        f4Title: "Local Videos, Open Demos & Stremio Add-ons",
+        f4Desc: "Open local MKV/MP4 files with local .srt/.ass tracks, test instantly with built-in Open-License Blender films, or plug in any Stremio-compatible manifest.json catalog you choose.",
+        f5Title: "Private by Design",
+        f5Desc: "HTTPS-only external networking (LAN-only cleartext policy), per-session 128-bit LAN media tokens, and hardware-backed AndroidKeyStore AES-256-GCM encryption for optional subtitle API keys.",
+        f6Title: "Background Casting & 1-Tap Cleanup",
+        f6Desc: "Minimize or swipe away the app while your projector keeps playing smoothly via a foreground media service. Lightweight resume history (<10 KB) plus a 1-tap End Cast & Clear Cache button.",
+        techTitle: "Why dual subtitles usually drift — and how DuoCinema fixes it",
+        techSub: "A 5-stage pipeline running natively on your phone.",
+        t1Title: "Anchor → Hybrid Graft → Stabilize",
+        t1Desc: "Container-embedded subtitles or exact OpenSubtitles moviehash provide the millisecond reference timeline. Secondary human fansubs are piecewise-aligned (compensating for studio logos, PAL/Cinema FPS drift, and fast banter) so cues never flash unreadably fast.",
+        t2Title: "Frame-Exact GPU Render → Any Screen",
+        t2Desc: "Cast via hardware burn-in DLNA (with VPN-proof LAN discovery), Companion Android TV Receiver APK, USB-C → HDMI Presentation, or a built-in /tv web receiver protected by a per-session token.",
+        licTitle: "Open Source (GPL-3.0) + Commercial Licensing",
+        licSub: "Free forever for individuals and open-source contributors. Commercial dual-licensing is available for proprietary TV/projector OEMs and streaming apps.",
+        licOpenTitle: "Free for Personal & Open-Source Use",
+        licOpenDesc: "Inspect the code, build from source, fork, and contribute. Any distributed derivative under GPL-3.0 must also remain open-source under GPL-3.0.",
+        licBizTitle: "Integrating into Closed-Source Apps or Projectors?",
+        licBizDesc: "Need the Dual-Subtitle Hybrid Sync Engine or Hardware GPU DLNA Burn-In pipeline inside a proprietary product without GPL obligations? Reach out for a commercial license.",
+        licContactBtn: "Contact for Commercial License",
+        supTitle: "Support Independent Development",
+        supSub: "DuoCinema has no ads, no paywalls, and no VC tracking. If it upgraded your movie nights, you can buy the developer a coffee via card/PayPal (Boosty) or direct crypto.",
+        boostyTitle: "Card / PayPal Support (Boosty)",
+        boostyDesc: "One-time tips or monthly community membership — works internationally with bank cards and PayPal.",
+        boostyBtn: "Support on Boosty",
+        copy: "Copy address",
+        copied: "Copied to clipboard"
+      },
+      ru: {
+        navFeatures: "Возможности",
+        navTech: "Как это работает",
+        navLicense: "Лицензия",
+        navSupport: "Поддержать",
+        heroPill: "Open-Source для Android • GPL-3.0 • 20 языков",
+        heroTitle: "Смотрите кино вдвоём с <span>двойными субтитрами</span> на любом ТВ и проекторе.",
+        heroSub: "DuoCinema объединяет любые 2 из 20 языков мира, точно сажает живой человеческий фансаб на тайминг фильма, позволяет выбрать любую озвучку и вшивает сабы на GPU в реальном времени для любого DLNA проектора.",
+        ctaDownload: "Скачать APK (GitHub Releases)",
+        ctaGithub: "Исходный код на GitHub",
+        metaZero: "Без рекламы и телеметрии",
+        metaLocal: "Локальные файлы + Открытые демо + Stremio Add-ons",
+        metaAndroid: "Android 8.0+ (arm64 / armv7)",
+        featTitle: "Сделано для реальных вечеров кино, а не для слайдов",
+        featSub: "Каждая функция решает настоящую боль интернациональных пар и тех, кто учит языки по фильмам.",
+        f1Title: "Гибридная посадка живого фансаба",
+        f1Desc: "Вместо кривого автоперевода и разъезжающихся сабов DuoCinema точно сажает живой человеческий фансаб на тайминг видео — включая компенсацию 23.976 ↔ 24 ↔ 25 FPS и защиту от мелькания в быстрых диалогах.",
+        f2Title: "GPU-вшивание сабов в DLNA в реальном времени",
+        f2Desc: "Большинство бюджетных проекторов и Smart TV игнорируют внешние .srt или не имеют CJK/арабских шрифтов. DuoCinema аппаратно (EGL + MediaCodec) вшивает обе строки в чистый поток 1080p/720p H.264/AAC.",
+        f3Title: "Любые 2 языка сабов + любая озвучка",
+        f3Desc: "Комбинируйте любые 2 из 20 языков (включая CJK и RTL) и выбирайте оригинал или любимую озвучку — с живым переключением даже во время трансляции на проектор.",
+        f4Title: "Локальные видео, демо-фильмы и Stremio Add-ons",
+        f4Desc: "Открывайте свои MKV/MP4 и .srt/.ass, тестируйте за 1 тап на открытых фильмах Blender или подключайте любые сторонние Stremio manifest.json каталоги.",
+        f5Title: "Безопасность по умолчанию",
+        f5Desc: "Только HTTPS для интернета (HTTP разрешён строго в домашней LAN), одноразовый 128-битный токен на сессию каста и аппаратное шифрование AndroidKeyStore AES-256-GCM для API-ключей.",
+        f6Title: "Фоновая трансляция и очистка в 1 тап",
+        f6Desc: "Сворачивайте или смахивайте приложение — кино на проекторе не прервётся. Лёгкая история просмотров (<10 КБ) и кнопка «Закончить и очистить кэш».",
+        techTitle: "Почему двойные субтитры обычно разъезжаются — и как мы это починили",
+        techSub: "5-ступенчатый движок прямо на вашем телефоне.",
+        t1Title: "Якорь → Гибридная сшивка → Стабилизация",
+        t1Desc: "Встроенные дорожки контейнера или точный moviehash дают миллисекундный каркас. Вторые человеческие субтитры кусочно привязываются к нему, компенсируя заставки студий, разный FPS и плотные диалоги.",
+        t2Title: "Покадровый GPU-рендер → Любой экран",
+        t2Desc: "Вывод через GPU DLNA (с обходом VPN-маршрутизации), Companion APK для Android TV, кабель USB-C → HDMI или встроенный веб-приёмник /tv с токеном сессии.",
+        licTitle: "Открытый код (GPL-3.0) + Коммерческая лицензия",
+        licSub: "Навсегда бесплатно для людей и open-source. Для коммерческих производителей ТВ/проекторов и закрытых приложений доступна отдельная коммерческая лицензия.",
+        licOpenTitle: "Бесплатно для личного и Open-Source использования",
+        licOpenDesc: "Смотрите код, собирайте сами, форкайте и улучшайте. Любые форки под GPL-3.0 также обязаны оставаться открытыми.",
+        licBizTitle: "Хотите встроить движок в закрытый продукт или прошивку?",
+        licBizDesc: "Нужен наш алгоритм гибридной синхронизации двойных сабов или GPU DLNA burn-in без обязательств GPL? Напишите нам для оформления коммерческой лицензии.",
+        licContactBtn: "Запросить коммерческую лицензию",
+        supTitle: "Поддержать независимую разработку",
+        supSub: "В DuoCinema нет рекламы, пейволлов и трекинга. Если приложение спасло ваши киновечера, поддержать автора можно картой/PayPal через Boosty или напрямую криптой.",
+        boostyTitle: "Поддержка картой / PayPal (Boosty)",
+        boostyDesc: "Разовый донат или подписка — принимает международные карты и PayPal.",
+        boostyBtn: "Поддержать на Boosty",
+        copy: "Скопировать",
+        copied: "Скопировано в буфер"
+      },
+      zh: {
+        navFeatures: "核心功能",
+        navTech: "技术原理",
+        navLicense: "开源协议",
+        navSupport: "支持作者",
+        heroPill: "Android 开源应用 • GPL-3.0 • 支持 20 种语言",
+        heroTitle: "在任意电视或投影仪上，一起看<span>双语字幕</span>电影。",
+        heroSub: "DuoCinema 支持全球 20 种语言自由两两组合，自动将高质量真人字幕精准对齐到影片时间轴，自由切换原声或配音音轨，并通过手机 GPU 实时硬烧录双语字幕投屏到任意 DLNA 投影仪。",
+        ctaDownload: "下载 APK (GitHub Releases)",
+        ctaGithub: "查看 GitHub 源码",
+        metaZero: "零广告 • 零遥测追踪",
+        metaLocal: "本地视频 + 开源试看影片 + Stremio 扩展源",
+        metaAndroid: "Android 8.0+ (arm64 / armv7)",
+        featTitle: "为真实客厅观影而生",
+        featSub: "解决跨国伴侣与外语学习者一起看电影时的每一个痛点。",
+        f1Title: "真人字幕混合对齐引擎",
+        f1Desc: "告别生硬机翻与时间轴漂移：将优质真人字幕按段精准嫁接到影片基准时间轴上，自动补偿 23.976 ↔ 24 ↔ 25 FPS 帧率差并稳定密集对话显示。",
+        f2Title: "GPU 实时烧录双语 DLNA 投屏",
+        f2Desc: "平价投影仪与老款电视常常不识别外挂 .srt 或缺少中文字体。DuoCinema 通过 Android 硬件 EGL/MediaCodec 将双语字幕直接渲染进 1080p/720p H.264/AAC 视频流。",
+        f3Title: "20 种语言任选 + 配音切换",
+        f3Desc: "支持中日韩 (CJK) 与阿拉伯/希伯来右向左 (RTL) 排版，支持默认原声或自定义配音语言，投屏过程中也可实时切换。",
+        f4Title: "本地文件、开源演示与 Stremio 协议",
+        f4Desc: "直接打开手机里的 MKV/MP4 与 .srt/.ass 字幕，内置 Blender 开源影片一键体验，并兼容任意第三方 Stremio manifest.json 扩展片源。",
+        f5Title: "隐私与安全优先",
+        f5Desc: "外网强制 HTTPS（仅局域网允许明文投屏）、每次会话独立 128 位局域网访问令牌，以及 AndroidKeyStore AES-256-GCM 硬件级密钥加密。",
+        f6Title: "后台稳定投屏与一键清缓存",
+        f6Desc: "切出或划掉应用界面后投影仪依然流畅播放；极简断点续播记录（<10 KB），一键结束投屏并自动清理缓存。",
+        techTitle: "为什么双语字幕总会不同步？我们如何解决",
+        techSub: "完全在手机端原生运行的五段式同步管线。",
+        t1Title: "基准锚点 → 真人字幕嫁接 → 防闪烁稳定",
+        t1Desc: "优先使用内封字幕或精确 moviehash 作为毫秒级锚点，再对第二语言真人字幕做分段对齐与帧率微调，让快节奏对话依然清晰易读。",
+        t2Title: "逐帧 GPU 合成 → 全设备兼容",
+        t2Desc: "支持硬件烧录 DLNA（兼容奇异果TV与 Rockchip QuickShare）、Android TV 接收端 APK、USB-C 转 HDMI 直连，以及带会话令牌的 /tv 网页接收器。",
+        licTitle: "开源协议 (GPL-3.0) + 商业授权",
+        licSub: "个人与开源社区永久免费；面向电视/投影仪厂商与闭源商业软件提供独立商业授权。",
+        licOpenTitle: "个人与开源项目永久免费",
+        licOpenDesc: "欢迎查阅源码、自行编译、Fork 与贡献代码。基于 GPL-3.0 分发的衍生版本需保持同等开源。",
+        licBizTitle: "需要集成到闭源应用或硬件固件？",
+        licBizDesc: "如需在商业产品中无 GPL 限制地使用双语字幕混合对齐引擎或 GPU DLNA 烧录方案，欢迎联系获取商业授权。",
+        licContactBtn: "联系获取商业授权",
+        supTitle: "支持独立开发者",
+        supSub: "DuoCinema 没有广告、没有付费墙、也没有商业追踪。如果它让你们的电影之夜更愉快，欢迎通过 Boosty（银行卡/PayPal）或加密货币支持项目。",
+        boostyTitle: "银行卡 / PayPal 支持 (Boosty)",
+        boostyDesc: "支持单次打赏或月度支持，兼容国际银行卡与 PayPal。",
+        boostyBtn: "前往 Boosty 支持",
+        copy: "复制地址",
+        copied: "已复制到剪贴板"
+      }
+    };
+
+    const SUB_PAIRS = {
+      "en-zh": {
+        l1: "Some stories are only understood when you share the screen.",
+        l2: "有些故事，只有两个人一起看同一块银幕才懂。",
+        rtl1: false, rtl2: false
+      },
+      "en-es": {
+        l1: "Wait — did you hear what he just promised her?",
+        l2: "Espera… ¿escuchaste lo que le acaba de prometer?",
+        rtl1: false, rtl2: false
+      },
+      "ru-zh": {
+        l1: "Подожди, мы ещё успеем на последний поезд.",
+        l2: "等等，我们还赶得上最后一班列车。",
+        rtl1: false, rtl2: false
+      },
+      "ja-en": {
+        l1: "あの星が落ちる前に、もう一度だけ会いたい。",
+        l2: "Before that star falls, I want to see you one last time.",
+        rtl1: false, rtl2: false
+      },
+      "en-ar": {
+        l1: "Tonight we watch without pausing every five minutes.",
+        l2: "الليلة سنشاهد الفيلم دون التوقف كل خمس دقائق.",
+        rtl1: false, rtl2: true
+      }
+    };
+
+    let currentLang = "en";
+    let fundingData = null;
+
+    function applyLang(lang) {
+      currentLang = I18N[lang] ? lang : "en";
+      const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === currentLang);
+      });
+      renderWallets();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+    }
+
+    function renderWallets() {
+      const list = document.getElementById("walletList");
+      if (!fundingData || !Array.isArray(fundingData.wallets)) return;
+      const dict = I18N[currentLang];
+      list.innerHTML = "";
+      fundingData.wallets.forEach((w) => {
+        const card = document.createElement("div");
+        card.className = "wallet-card";
+        card.innerHTML = `
+          <div class="wallet-head">
+            <span>${w.symbol}</span>
+            <span class="wallet-net">${w.network}</span>
+          </div>
+          <div class="wallet-addr">${w.address}</div>
+          <button class="copy-btn" type="button">${dict.copy}</button>
+        `;
+        card.querySelector(".copy-btn").addEventListener("click", () => {
+          navigator.clipboard?.writeText(w.address).then(() => showToast(`${w.symbol}: ${dict.copied}`));
+        });
+        list.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+
+    document.querySelectorAll(".pair-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".pair-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        const p = SUB_PAIRS[chip.dataset.pair];
+        const l1 = document.getElementById("previewLine1");
+        const l2 = document.getElementById("previewLine2");
+        l1.textContent = p.l1;
+        l2.textContent = p.l2;
+        l1.dir = p.rtl1 ? "rtl" : "ltr";
+        l2.dir = p.rtl2 ? "rtl" : "ltr";
+      });
+    });
+
+    fetch("./funding.json")
+      .then((r) => r.json())
+      .then((data) => {
+        fundingData = data;
+        if (data.githubReleases) document.getElementById("downloadApkBtn").href = data.githubReleases;
+        if (data.githubRepo) document.getElementById("githubRepoBtn").href = data.githubRepo;
+        if (data.boostyUrl) document.getElementById("boostyBtn").href = data.boostyUrl;
+        if (data.commercialContactEmail) {
+          document.getElementById("commercialMailLink").href = `mailto:${data.commercialContactEmail}`;
+        }
+        renderWallets();
+      })
+      .catch(() => {});
+
+    const browserLang = (navigator.language || "en").toLowerCase();
+    if (browserLang.startsWith("ru")) applyLang("ru");
+    else if (browserLang.startsWith("zh")) applyLang("zh");
+    else applyLang("en");
+  </script>
+</body>
+</html>

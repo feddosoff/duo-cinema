@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!--
+      Android's XML network-security-config does not support CIDR masks (e.g. 192.168.0.0/16)
+      for arbitrary home UPnP/DLNA projector IPs, so base-config permits local HTTP while
+      LanOnlyCleartextPolicy strictly blocks all non-HTTPS requests outside private RFC 1918 LANs.
+    -->
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

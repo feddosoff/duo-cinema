@@ -1,0 +1,23 @@
+SPDX-License-Identifier: GPL-3.0-or-later
+
+DuoCinema — Dual-Language Cinema Player & Hardware DLNA Subtitle Burn-In Caster
+Copyright (C) 2026 DuoCinema Contributors
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free Software
+Foundation, either version 3 of the License, or (at your option) any later
+version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU General Public License for more details.
+
+Full license text: https://www.gnu.org/licenses/gpl-3.0.txt
+(Before publishing on GitHub, you may replace this notice with the full
+verbatim GPL-3.0 text via GitHub's "Add LICENSE -> GNU GPLv3" template.)
+
+Commercial licensing:
+Organizations wishing to embed DuoCinema's dual-subtitle synchronization engine
+or hardware GPU MPEG-TS DLNA burn-in caster inside proprietary / closed-source
+products (smart projectors, TV firmware, commercial media players, or EdTech
+apps) may obtain a commercial license. See COMMERCIAL_LICENSE.md for details.

@@ -1,0 +1,26 @@
+# Gradle & Android build artifacts
+.gradle/
+.kotlin/
+build/
+app/build/
+captures/
+.cxx/
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Local machine & signing secrets (NEVER commit!)
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.p12
+
+# IDE & local workspace orchestration notes
+.idea/
+.project/
+AGENTS.md
+*.iml
+.DS_Store
+Thumbs.db

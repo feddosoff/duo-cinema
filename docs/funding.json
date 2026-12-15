@@ -1,0 +1,27 @@
+{
+  "project": "DuoCinema",
+  "githubRepo": "https://github.com/YOUR_GITHUB_USERNAME/duo-cinema",
+  "githubReleases": "https://github.com/YOUR_GITHUB_USERNAME/duo-cinema/releases/latest",
+  "commercialContactEmail": "REPLACE_WITH_YOUR_CONTACT_EMAIL",
+  "boostyUrl": "https://boosty.to/REPLACE_WITH_YOUR_HANDLE",
+  "wallets": [
+    {
+      "id": "usdt_trc20",
+      "symbol": "USDT",
+      "network": "TRON (TRC-20)",
+      "address": "REPLACE_WITH_YOUR_USDT_TRC20_ADDRESS"
+    },
+    {
+      "id": "ton",
+      "symbol": "TON",
+      "network": "The Open Network",
+      "address": "REPLACE_WITH_YOUR_TON_ADDRESS"
+    },
+    {
+      "id": "btc",
+      "symbol": "BTC",
+      "network": "Bitcoin",
+      "address": "REPLACE_WITH_YOUR_BTC_ADDRESS"
+    }
+  ]
+}
