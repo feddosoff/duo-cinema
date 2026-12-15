@@ -441,8 +441,8 @@
           DuoCinema pairs any 2 of 20 world languages with frame-accurate human fansub alignment, flexible audio/dubbing selection, and real-time GPU subtitle burn-in over DLNA — even on budget projectors that refuse external subtitles.
         </p>
         <div class="cta-row">
-          <a id="downloadApkBtn" href="#support" class="btn btn-primary" data-i18n="ctaDownload">Download APK (GitHub Releases)</a>
-          <a id="githubRepoBtn" href="#licensing" class="btn btn-secondary" data-i18n="ctaGithub">View Source on GitHub</a>
+          <a id="downloadApkBtn" href="https://github.com/feddosoff/duo-cinema/releases/latest" class="btn btn-primary" data-i18n="ctaDownload">Download APK (GitHub Releases)</a>
+          <a id="githubRepoBtn" href="https://github.com/feddosoff/duo-cinema" class="btn btn-secondary" data-i18n="ctaGithub">View Source on GitHub</a>
         </div>
         <div class="hero-meta">
           <span data-i18n="metaZero">Zero telemetry &amp; zero ads</span>
@@ -545,7 +545,7 @@
           <span class="card-badge">Commercial OEM / SDK License</span>
           <h3 data-i18n="licBizTitle">Integrating into Closed-Source Apps or Projectors?</h3>
           <p data-i18n="licBizDesc">Need the Dual-Subtitle Hybrid Sync Engine or Hardware GPU DLNA Burn-In pipeline inside a proprietary product without GPL obligations? Reach out for a commercial license.</p>
-          <a id="commercialMailLink" href="mailto:REPLACE_WITH_YOUR_CONTACT_EMAIL" class="btn btn-secondary" style="width:fit-content;margin-top:6px;" data-i18n="licContactBtn">Contact for Commercial License</a>
+          <a id="commercialMailLink" href="https://github.com/feddosoff/duo-cinema/issues" target="_blank" rel="noopener" class="btn btn-secondary" style="width:fit-content;margin-top:6px;" data-i18n="licContactBtn">Contact for Commercial License</a>
         </div>
       </div>
     </section>
@@ -828,7 +828,9 @@
         if (data.githubRepo) document.getElementById("githubRepoBtn").href = data.githubRepo;
         if (data.donatePayUrl) document.getElementById("donatePayBtn").href = data.donatePayUrl;
         if (data.donatePayQr) document.getElementById("donateQrImg").src = data.donatePayQr;
-        if (data.commercialContactEmail) {
+        if (data.commercialContactUrl) {
+          document.getElementById("commercialMailLink").href = data.commercialContactUrl;
+        } else if (data.commercialContactEmail) {
           document.getElementById("commercialMailLink").href = `mailto:${data.commercialContactEmail}`;
         }
         renderWallets();

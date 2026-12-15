@@ -1,6 +1,6 @@
 # DuoCinema Launch Post Drafts
 
-Replace `https://YOUR_GITHUB_USERNAME.github.io/duo-cinema/` and `https://github.com/YOUR_GITHUB_USERNAME/duo-cinema` with your real links before posting.
+Ready-to-publish launch drafts configured for `https://feddosoff.github.io/duo-cinema/` and `https://github.com/feddosoff/duo-cinema`.
 
 ---
 
@@ -24,8 +24,8 @@ DuoCinema is a native Kotlin/Compose Android app (GPL-3.0) that solves this loca
 - **Clean media model:** Plays local device files (`MKV`/`MP4` + local `.srt`/`.ass`), includes Open-License Blender films for 1-tap testing, and supports the open Stremio Add-on Protocol (`manifest.json`).
 - **Privacy/Security:** Zero telemetry, HTTPS-only external policy (`LanOnlyCleartextPolicy`), 128-bit per-session LAN media tokens, and hardware `AndroidKeyStore` AES-256-GCM encryption for optional API keys.
 
-Landing page: https://YOUR_GITHUB_USERNAME.github.io/duo-cinema/
-Source & APK: https://github.com/YOUR_GITHUB_USERNAME/duo-cinema
+Landing page: https://feddosoff.github.io/duo-cinema/
+Source & APK: https://github.com/feddosoff/duo-cinema
 
 Happy to answer technical questions about Android MediaCodec EGL burn-in, MPEG-TS monotonic clocks, or subtitle alignment edge cases!
 
@@ -48,8 +48,8 @@ So I open-sourced **DuoCinema** (Android, GPL-3.0, zero ads, zero tracking):
 - **Real-time GPU subtitle burn-in over DLNA:** Your phone renders both subtitle lines directly into a smooth 1080p/720p stream, so even a \$40 projector displays crisp dual subtitles without installing anything on the projector.
 - Works with **local videos + local `.srt`/`.ass`**, includes **1-tap open-license Blender demo movies**, and supports **Stremio-compatible add-ons** (`manifest.json`).
 
-Live preview & download: https://YOUR_GITHUB_USERNAME.github.io/duo-cinema/
-GitHub: https://github.com/YOUR_GITHUB_USERNAME/duo-cinema
+Live preview & download: https://feddosoff.github.io/duo-cinema/
+GitHub: https://github.com/feddosoff/duo-cinema
 
 Would love feedback on which language pairs or TV/projector models you test it on!
 

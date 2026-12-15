@@ -1,8 +1,8 @@
 {
   "project": "DuoCinema",
-  "githubRepo": "https://github.com/YOUR_GITHUB_USERNAME/duo-cinema",
-  "githubReleases": "https://github.com/YOUR_GITHUB_USERNAME/duo-cinema/releases/latest",
-  "commercialContactEmail": "REPLACE_WITH_YOUR_CONTACT_EMAIL",
+  "githubRepo": "https://github.com/feddosoff/duo-cinema",
+  "githubReleases": "https://github.com/feddosoff/duo-cinema/releases/latest",
+  "commercialContactUrl": "https://github.com/feddosoff/duo-cinema/issues",
   "donatePayUrl": "https://donatepay.eu/don/53000",
   "donatePayQr": "./donatepay-qr.png",
   "wallets": [

@@ -11,4 +11,4 @@ DuoCinema is dual-licensed:
 - **Full White-Label Android Application** (`com.duocinema`).
 
 ## Contact
-Open a GitHub Discussion or contact the project maintainer via the address listed in `README.md` (replace placeholder before publishing).
+Open an issue or discussion at https://github.com/feddosoff/duo-cinema/issues with the subject `[Commercial License]`.

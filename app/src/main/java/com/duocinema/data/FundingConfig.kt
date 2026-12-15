@@ -12,9 +12,9 @@ data class CryptoDonationOption(
  */
 object FundingConfig {
 
-    const val GITHUB_REPO_URL = "https://github.com/YOUR_GITHUB_USERNAME/duo-cinema"
-    const val GITHUB_RELEASES_URL = "https://github.com/YOUR_GITHUB_USERNAME/duo-cinema/releases"
-    const val COMMERCIAL_CONTACT_EMAIL = "licensing@example.com"
+    const val GITHUB_REPO_URL = "https://github.com/feddosoff/duo-cinema"
+    const val GITHUB_RELEASES_URL = "https://github.com/feddosoff/duo-cinema/releases"
+    const val COMMERCIAL_CONTACT_URL = "https://github.com/feddosoff/duo-cinema/issues"
 
     /**
      * One-tap card donations without donor registration (Visa / Mastercard / international cards).
